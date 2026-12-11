@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGPA to Percentage Calculator – CBSE ×9.5 and university formulas</title>
+<meta name="description" content="Convert CGPA to percentage with the CBSE ×9.5 rule or common university formulas, and convert percentage back to CGPA.">
+<link rel="canonical" href="https://calculator.gallery/cgpa-to-percentage-calculator/">
+<style>
+:root{--b:#1E5EFF;--a:#F5A623;--ink:#1a2233;--mu:#5b6475;--ln:#e2e6ee;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:760px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+input,select{width:100%;padding:10px 12px;font:inherit;border:1px solid #cdd3df;border-radius:9px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--b);outline-offset:1px}
+.big{font-size:2.2rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.stat{background:#f1f5ff;border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.15rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{font-weight:500;display:flex;gap:6px;align-items:center;border:1px solid #cdd3df;border-radius:9px;padding:8px 12px;cursor:pointer;margin:0}.seg input{width:auto}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 4px}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>🎓 CGPA to Percentage Calculator</h1>
+<p class="lead">Convert CGPA to percentage with the CBSE rule (× 9.5) or your university's formula – and back from percentage to CGPA.</p>
+<div class="card"><div class="row"><div><label for="c">Your CGPA (10-point scale)</label><input id="c" type="number" min="0" max="10" step="0.01" value="8.6" inputmode="decimal"></div>
+<div><label for="fm">Formula</label><select id="fm"><option value="cbse">CGPA × 9.5 (CBSE)</option><option value="x10">CGPA × 10</option><option value="m075">(CGPA − 0.75) × 10</option><option value="m05">(CGPA − 0.5) × 10</option><option value="cus">Custom: (CGPA − A) × B + C</option></select></div></div>
+<div class="row hide" id="cus" style="margin-top:12px"><div><label for="A">A (subtract)</label><input id="A" type="number" step="any" value="0"></div><div><label for="B">B (multiply)</label><input id="B" type="number" step="any" value="9.5"></div><div><label for="C">C (add)</label><input id="C" type="number" step="any" value="0"></div></div></div>
+<div class="card" aria-live="polite"><div class="big" id="pc">–</div><div id="how" class="note"></div></div>
+<div class="card"><b>Reverse: percentage to CGPA</b><div class="row" style="margin-top:8px"><div><label for="pp">Percentage</label><input id="pp" type="number" min="0" max="100" step="0.1" value="81.7" inputmode="decimal"></div><div><label>CGPA (same formula)</label><div class="big" id="cg" style="font-size:1.6rem">–</div></div></div>
+<p class="note">The result is indicative. The conversion rule printed on your grade sheet or in your university's ordinance is the one that counts on forms.</p></div>
+<div class="card"><b>Full version with guide and FAQs</b><p class="note">More options, worked examples and related tools on Calculator.Gallery.</p><a class="btn" href="https://calculator.gallery/cgpa-to-percentage-calculator/">Open CGPA to Percentage Calculator on Calculator.Gallery</a></div>
+<p class="foot">Open-source tool by <a href="https://calculator.gallery/">Calculator.Gallery</a> – free online calculators for India. <a href="https://github.com/krisikart-design/cgpa-to-percentage-calculator">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};function P(){var m=$("fm").value;return m==="cbse"?[0,9.5,0]:m==="x10"?[0,10,0]:m==="m075"?[0.75,10,0]:m==="m05"?[0.5,10,0]:[+$("A").value||0,+$("B").value||0,+$("C").value||0];}
+function calc(){$("cus").classList.toggle("hide",$("fm").value!=="cus");var k=P(),c=+$("c").value||0,p=(c-k[0])*k[1]+k[2];$("pc").textContent=Math.max(0,Math.min(100,p)).toFixed(2)+"%";
+$("how").textContent="("+c+" − "+k[0]+") × "+k[1]+(k[2]?" + "+k[2]:"")+" = "+p.toFixed(2)+"%";var pp=+$("pp").value||0;$("cg").textContent=k[1]?((pp-k[2])/k[1]+k[0]).toFixed(2):"–";}
+document.addEventListener("input",calc);document.addEventListener("change",calc);calc();
+})();
+</script>
+</body>
+</html>
